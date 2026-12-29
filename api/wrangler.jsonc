@@ -1,0 +1,18 @@
+{
+  // みんなの記録の API。配備は deploy.sh、試験は test.sh（どちらも一時フォルダの写しで動かす）
+  "name": "tokunoshima-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    // id はリポジトリに書かない。deploy.sh が、名前から引いて写しに入れる
+    { "binding": "DB", "database_name": "tokunoshima-minna", "database_id": "set-by-deploy" }
+  ],
+  // 連打をゆるく止める。本番では大ざっぱにしか数えないので、守りの要は index.js の「1日の点数」
+  "ratelimits": [
+    { "name": "SEND_LIMIT", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "READ_LIMIT", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }
+  ],
+  // 送信の記録（IPアドレスなど）を残さない
+  "observability": { "enabled": false }
+}
