@@ -15,6 +15,8 @@ const store = (() => {
     const data = {
       sound: raw.sound === true,
       found: Array.isArray(raw.found) ? [...new Set(raw.found)].filter((id) => known.has(id)) : [],
+      // 島クイズで読んだ話
+      stories: Array.isArray(raw.stories) ? [...new Set(raw.stories)].filter((id) => QUIZ.some((q) => q.id === id)) : [],
       courses: {},
     };
     for (const c of COURSES) {

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>徳之島集落パズル</title>
-<meta name="description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。">
+<meta name="description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="徳之島集落パズル">
-<meta property="og:description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。">
+<meta property="og:description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
 <meta property="og:url" content="https://kazuyukigui.github.io/tokunoshima-puzzle/">
 <meta property="og:image" content="https://kazuyukigui.github.io/tokunoshima-puzzle/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -78,7 +78,7 @@
           </p>
           <p>
             集落の配置は<b>遊びやすさのためデフォルメ</b>してあり、行政上・地理上の正確な位置を示すものではありません。
-            豆知識は各町・公的機関・観光団体の公開資料を参照しています。
+            豆知識と島クイズは、各町・公的機関・観光団体の公開資料を参照しています。
           </p>
           <p>
             遊んだ記録は、お使いの端末（ブラウザ）の中にだけ保存されます。
@@ -131,7 +131,7 @@
       <span class="count"><b id="done-num"></b> / <span id="total-num"></span></span>
       <button type="button" class="icon-button" id="restart" aria-label="このコースを最初からやり直す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 107-7H7m3-3L7 5l3 3"/></svg></button>
       <button type="button" class="icon-button" data-sound aria-label="効果音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="wave" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
-      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+      <div class="progress" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
     </header>
 
     <div id="prompt">
@@ -179,6 +179,38 @@
     </div>
   </div>
 
+  <!-- ========== 島クイズ ========== -->
+  <div id="quiz" class="screen" hidden>
+    <header class="bar">
+      <a class="icon-button" href="#" data-back aria-label="コース選びにもどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h2 tabindex="-1">島クイズ</h2>
+      <span class="count"><b id="quiz-num"></b> / <span id="quiz-total"></span></span>
+      <button type="button" class="icon-button" data-sound aria-label="効果音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="wave" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
+      <div class="progress" aria-hidden="true"><div id="quiz-fill" class="progress-fill"></div></div>
+    </header>
+
+    <div id="quiz-body">
+      <p id="quiz-genre"></p>
+      <h3 id="quiz-q" tabindex="-1"></h3>
+      <div id="quiz-choices" role="group" aria-labelledby="quiz-q"></div>
+      <div id="quiz-feedback" hidden></div>
+    </div>
+    <div id="quiz-foot" hidden><button type="button" class="primary" id="quiz-next"></button></div>
+
+    <div id="quiz-result" hidden>
+      <svg class="quiz-usagi" aria-hidden="true"><use href="#usagi"/></svg>
+      <h3 id="quiz-score" tabindex="-1"></h3>
+      <p id="quiz-stars" class="stars" role="img"></p>
+      <p id="quiz-read"></p>
+      <button type="button" class="primary" id="quiz-again">もう5問</button>
+      <button type="button" class="secondary" id="quiz-share">結果を友だちに送る</button>
+      <div class="clear-row">
+        <a class="text-button" href="#zukan">読んだ話を見る</a>
+        <a class="text-button" href="#">パズルで遊ぶ</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== 図鑑 ========== -->
   <div id="zukan" class="screen" hidden>
     <header class="bar">
@@ -186,7 +218,7 @@
       <h2 tabindex="-1">島の図鑑</h2>
       <span class="count"><b id="zukan-found"></b> / <span id="zukan-total"></span></span>
     </header>
-    <p class="zukan-lead">地図に正しく置けた場所の豆知識が、ここに集まります。</p>
+    <p class="zukan-lead">地図に正しく置けた場所の豆知識と、島クイズで読んだ話が、ここに集まります。</p>
     <div id="zukan-list"></div>
   </div>
 
@@ -199,7 +231,7 @@
   <div class="clear-art"><svg aria-hidden="true"><use href="#usagi"/></svg></div>
   <h2 class="clear-title" id="clear-title">クリア！</h2>
   <p id="clear-stage"></p>
-  <p id="clear-stars" role="img"></p>
+  <p id="clear-stars" class="stars" role="img"></p>
   <p id="clear-award"><span>称号</span><b></b></p>
   <p id="clear-score"></p>
   <button type="button" class="primary" id="next-stage"></button>
@@ -216,11 +248,13 @@
   <button type="button" class="secondary" id="confirm-no">やめる</button>
 </dialog>
 
-<script src="map-paths.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="store.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="game.js?v=2"></script>
+<script src="map-paths.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="quiz-data.js?v=3"></script>
+<script src="store.js?v=3"></script>
+<script src="sound.js?v=3"></script>
+<script src="game.js?v=3"></script>
+<script src="quiz.js?v=3"></script>
 <script>
 (function () {
   var f = document.getElementById('note-form');

@@ -60,6 +60,16 @@ $("confirm-no").addEventListener("click", () => el.confirm.close());
 
 function starText(n) { return "★".repeat(n) + "☆".repeat(3 - n); }
 
+// 別の画面で開くリンク
+function outLink(href, text, label) {
+  const a = make("a", "", text);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.setAttribute("aria-label", label);
+  return a;
+}
+
 // 地図アプリへのリンク。位置を確かめたスポットは地点で、それ以外は名前で開く
 function mapLink(v) {
   if (v.noMap) return null;
@@ -71,23 +81,24 @@ function mapLink(v) {
 }
 
 // ---------------------------------------------------------------- 画面の切り替え
-// #play-コース名 / #zukan / それ以外はホーム。スマホの「戻る」でもホームに戻れる
+// #play-コース名 / #quiz / #zukan / それ以外はホーム。スマホの「戻る」でもホームに戻れる
 
 let cameFromHome = false;
 
 function route(event) {
   const hash = location.hash.slice(1);
   const course = hash.startsWith("play-") && COURSES.find((c) => c.id === hash.slice(5));
-  const screen = course ? "play" : hash === "zukan" ? "zukan" : "home";
+  const screen = course ? "play" : hash === "zukan" || hash === "quiz" ? hash : "home";
   if (event) cameFromHome = !$("home").hidden && screen !== "home";
   if (el.clear.open) el.clear.close();
   if (el.confirm.open) el.confirm.close();
   leaveGame();
-  for (const id of ["home", "play", "zukan"]) $(id).hidden = id !== screen;
+  for (const id of ["home", "play", "quiz", "zukan"]) $(id).hidden = id !== screen;
   document.body.dataset.screen = screen;
   window.scrollTo(0, 0);
   if (screen === "home") renderHome();
   if (screen === "zukan") renderZukan();
+  if (screen === "quiz") startQuiz();
   if (screen === "play") startCourse(course);
   if (event) {
     // 画面が変わったことが読み上げでも分かるよう、見出しへ移る
@@ -163,7 +174,23 @@ function renderHome() {
     }
     a.append(body, side);
     el.courses.append(a);
+    if (c.id === "first") el.courses.append(quizCard());
   }
+}
+
+// 島クイズの入口。はじめてのコースのすぐ次に置く
+function quizCard() {
+  const a = make("a", "course");
+  a.href = "#quiz";
+  a.dataset.course = "quiz";
+  const body = make("span", "course-body");
+  body.append(make("b", "course-name", "島クイズ"), make("span", "course-sub", "闘牛・ウサギ・妖怪・島ことば"));
+  const side = make("span", "course-side");
+  side.append(make("span", "course-count", `${QUIZ.length}話`));
+  const read = store.data.stories.length;
+  if (read) side.append(make("span", "course-resume", `読んだ ${read}/${QUIZ.length}`));
+  a.append(body, side);
+  return a;
 }
 
 $("erase").addEventListener("click", () => {
@@ -184,7 +211,7 @@ function renderZukan() {
     ...["amagi", "isen", "tokunoshima"].map((t) => [`${TOWNS[t]}の集落`, VILLAGES.filter((v) => v.town === t)]),
   ];
   const list = $("zukan-list");
-  list.replaceChildren();
+  list.replaceChildren(...storyEntries());
   for (const [title, items] of groups) {
     const h = make("h3", "", title);
     h.append(make("span", "", `${items.filter((v) => found.has(v.id)).length} / ${items.length}`));
@@ -202,13 +229,7 @@ function renderZukan() {
         if (v.caution) li.append(make("p", "entry-note caution", v.caution));
         const links = make("p", "entry-links");
         for (const [href, text] of [[mapLink(v), "地図アプリで見る"], [v.source, "出典"]]) {
-          if (!href) continue;
-          const a = make("a", "", text);
-          a.href = href;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.setAttribute("aria-label", `${v.name}: ${text}`);
-          links.append(a);
+          if (href) links.append(outLink(href, text, `${v.name}: ${text}`));
         }
         li.append(links);
       }
@@ -216,6 +237,34 @@ function renderZukan() {
     }
     list.append(h, ul);
   }
+}
+
+// 島クイズで読んだ話。問いを並べ、押すと答えと話が開く。まだの話は、数だけ知らせる
+function storyEntries() {
+  const read = QUIZ.filter((q) => store.data.stories.includes(q.id));
+  const h = make("h3", "", "島の話");
+  h.append(make("span", "", `${read.length} / ${QUIZ.length}`));
+  const ul = make("ul");
+  for (const item of read) {
+    const li = make("li", "entry story");
+    const d = make("details");
+    const summary = make("summary");
+    summary.append(rubyNode("span", "", item.q));
+    d.append(summary, rubyNode("p", "story-answer", item.a[0]), rubyNode("p", "entry-note", item.story));
+    appendStoryNotes(d, item, ALL_PLACES.find((v) => v.id === item.place));
+    li.append(d);
+    ul.append(li);
+  }
+  if (read.length < QUIZ.length) {
+    const li = make("li", "entry locked");
+    const a = make("a", "", read.length ? "つづきを読みに行く" : "島クイズへ");
+    a.href = "#quiz";
+    const links = make("p", "entry-links");
+    links.append(a);
+    li.append(make("p", "entry-note", `あと${QUIZ.length - read.length}話。島クイズに答えると、ここに集まります。`), links);
+    ul.append(li);
+  }
+  return [h, ul];
 }
 
 // ---------------------------------------------------------------- 地図の表示範囲(拡大・移動)
@@ -715,7 +764,9 @@ function finish() {
     cameFromHome = fromHome;
   };
   $("share").textContent = "結果を友だちに送る";
-  $("share").onclick = () => share(course, stars);
+  $("share").onclick = () => share(
+    `徳之島集落パズル「${course.name}」${total}${course.unit}をクリア！ ${starText(stars)}\n称号「${course.title}」`, SITE_URL, $("share"),
+  );
   record.stars = Math.max(record.stars, stars);
   // 次に開いたときは最初から。画面の表示には影響しないよう、別の配列にする
   Object.assign(record, { placed: [], miss: 0, hint: 0 });
@@ -748,21 +799,21 @@ function confetti() {
   }
 }
 
-async function share(course, stars) {
-  const text = `徳之島集落パズル「${course.name}」${course.items.length}${course.unit}をクリア！ ${starText(stars)}\n称号「${course.title}」`;
+// button: 押されたボタン。送れたか・送れなかったかを、その文字で知らせる
+async function share(text, url, button) {
   if (navigator.share) {
     try {
-      await navigator.share({ text, url: SITE_URL });
+      await navigator.share({ text, url });
       return;
     } catch (e) {
       if (e.name === "AbortError") return; // 自分でやめたとき
     }
   }
   try {
-    await navigator.clipboard.writeText(`${text}\n${SITE_URL}`);
-    $("share").textContent = "コピーしました。はりつけて送れます";
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    button.textContent = "コピーしました。はりつけて送れます";
   } catch (_) {
-    $("share").textContent = "この端末では送れませんでした";
+    button.textContent = "この端末では送れませんでした";
   }
 }
 
@@ -1084,5 +1135,8 @@ for (const [name, x, y] of [["徳之島町", 67, 92], ["天城町", 27, 49], ["�
   $("town-labels").append(g);
 }
 
-renderSound();
-route();
+// quiz.js まで全部読み終えてから、最初の画面を出す
+document.addEventListener("DOMContentLoaded", () => {
+  renderSound();
+  route();
+});
