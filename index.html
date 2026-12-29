@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -81,9 +81,10 @@
             豆知識と島クイズは、各町・公的機関・観光団体の公開資料を参照しています。
           </p>
           <p>
-            遊んだ記録は、お使いの端末（ブラウザ）の中にだけ保存されます。
+            遊んだ記録は、お使いの端末（ブラウザ）の中に保存されます。
             <button type="button" id="erase" class="text-button">記録をすべて消す</button>
           </p>
+          <p>「みんなの記録とくらべる」を押したときだけ、コース・遊んだ時間・まちがいとヒントの回数・まちがえた場所を送り、みんなの合計に足します。名前は送りません。みんなの記録に残すのは合計だけで、1回ごとの記録やIPアドレスは残しません（あとから1回分だけを消すこともできません）。送信が続きすぎるのを防ぐため、通信のときにIPアドレスを使います。合計は、だれでも見られます。</p>
           <p class="ask">
             地域で使われる<b>呼び名</b>、<b>近年の変化</b>、<b>残しておきたい思い出</b>などをご存じでしたら、
             ぜひお知らせください。明らかな誤記も、確認のうえ修正します。
@@ -211,6 +212,18 @@
     </div>
   </div>
 
+  <!-- ========== みんなが迷う場所 ========== -->
+  <div id="minna" class="screen" hidden>
+    <header class="bar">
+      <a class="icon-button" href="#" data-back aria-label="コース選びにもどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h2 tabindex="-1">みんなが迷う場所</h2>
+    </header>
+    <!-- 中身は minna.js が入れかえる。読めなかったときは、この文が残る -->
+    <div id="minna-body" aria-live="polite">
+      <p class="minna-text">いまは見られません。ゲームはこのまま遊べます。</p>
+    </div>
+  </div>
+
   <!-- ========== 図鑑 ========== -->
   <div id="zukan" class="screen" hidden>
     <header class="bar">
@@ -234,6 +247,7 @@
   <p id="clear-stars" class="stars" role="img"></p>
   <p id="clear-award"><span>称号</span><b></b></p>
   <p id="clear-score"></p>
+  <div id="compare" tabindex="-1" aria-live="polite" hidden></div>
   <button type="button" class="primary" id="next-stage"></button>
   <button type="button" class="secondary" id="share">結果を友だちに送る</button>
   <div class="clear-row">
@@ -248,13 +262,14 @@
   <button type="button" class="secondary" id="confirm-no">やめる</button>
 </dialog>
 
-<script src="map-paths.js?v=3"></script>
-<script src="data.js?v=3"></script>
-<script src="quiz-data.js?v=3"></script>
-<script src="store.js?v=3"></script>
-<script src="sound.js?v=3"></script>
-<script src="game.js?v=3"></script>
-<script src="quiz.js?v=3"></script>
+<script src="map-paths.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="quiz-data.js?v=4"></script>
+<script src="store.js?v=4"></script>
+<script src="sound.js?v=4"></script>
+<script src="game.js?v=4"></script>
+<script src="quiz.js?v=4"></script>
+<script src="minna.js?v=4"></script>
 <script>
 (function () {
   var f = document.getElementById('note-form');

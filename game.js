@@ -16,7 +16,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const sideLayout = window.matchMedia("(min-width: 820px), (orientation: landscape) and (max-height: 540px)");
 
 // 遊んでいるコースの状態。null ならゲーム画面ではない
-let game = null; // { course, record, slots: Map(id → {v, g, solved}), hints: Map(id → 候補のid[]と段階), missOn }
+let game = null; // { course, record, slots: Map(id → {v, g, solved}), hints: Map(id → 候補のid[]と段階), missOn, over: 全部置き終わったか }
 let selected = null; // 選んでいるカードの場所
 
 // ---------------------------------------------------------------- 共通
@@ -81,24 +81,25 @@ function mapLink(v) {
 }
 
 // ---------------------------------------------------------------- 画面の切り替え
-// #play-コース名 / #quiz / #zukan / それ以外はホーム。スマホの「戻る」でもホームに戻れる
+// #play-コース名 / #quiz / #minna / #zukan / それ以外はホーム。スマホの「戻る」でもホームに戻れる
 
 let cameFromHome = false;
 
 function route(event) {
   const hash = location.hash.slice(1);
   const course = hash.startsWith("play-") && COURSES.find((c) => c.id === hash.slice(5));
-  const screen = course ? "play" : hash === "zukan" || hash === "quiz" ? hash : "home";
+  const screen = course ? "play" : ["quiz", "minna", "zukan"].includes(hash) ? hash : "home";
   if (event) cameFromHome = !$("home").hidden && screen !== "home";
   if (el.clear.open) el.clear.close();
   if (el.confirm.open) el.confirm.close();
   leaveGame();
-  for (const id of ["home", "play", "quiz", "zukan"]) $(id).hidden = id !== screen;
+  for (const id of ["home", "play", "quiz", "minna", "zukan"]) $(id).hidden = id !== screen;
   document.body.dataset.screen = screen;
   window.scrollTo(0, 0);
   if (screen === "home") renderHome();
   if (screen === "zukan") renderZukan();
   if (screen === "quiz") startQuiz();
+  if (screen === "minna") document.dispatchEvent(new CustomEvent("minna-open")); // 中身は minna.js が出す
   if (screen === "play") startCourse(course);
   if (event) {
     // 画面が変わったことが読み上げでも分かるよう、見出しへ移る
@@ -176,20 +177,28 @@ function renderHome() {
     el.courses.append(a);
     if (c.id === "first") el.courses.append(quizCard());
   }
+  el.courses.append(linkCard("minna", "みんなが迷う場所", "まちがいの多かった場所ベスト5"));
+}
+
+// コース以外の入口。見た目はコースにそろえる
+function linkCard(id, name, sub) {
+  const a = make("a", "course");
+  a.href = "#" + id;
+  a.dataset.course = id;
+  const body = make("span", "course-body");
+  body.append(make("b", "course-name", name), make("span", "course-sub", sub));
+  a.append(body);
+  return a;
 }
 
 // 島クイズの入口。はじめてのコースのすぐ次に置く
 function quizCard() {
-  const a = make("a", "course");
-  a.href = "#quiz";
-  a.dataset.course = "quiz";
-  const body = make("span", "course-body");
-  body.append(make("b", "course-name", "島クイズ"), make("span", "course-sub", "闘牛・ウサギ・妖怪・島ことば"));
+  const a = linkCard("quiz", "島クイズ", "闘牛・ウサギ・妖怪・島ことば");
   const side = make("span", "course-side");
   side.append(make("span", "course-count", `${QUIZ.length}話`));
   const read = store.data.stories.length;
   if (read) side.append(make("span", "course-resume", `読んだ ${read}/${QUIZ.length}`));
-  a.append(body, side);
+  a.append(side);
   return a;
 }
 
@@ -432,9 +441,38 @@ el.map.addEventListener("wheel", (e) => {
 
 new ResizeObserver(() => fitView(true)).observe(el.mapWrap);
 
+// ---------------------------------------------------------------- 遊んだ時間
+// 「みんなの記録とくらべる」のために、ゲーム画面が見えている間だけ足す。急がせないよう、遊んでいる間は出さない
+
+let clockFrom = null; // 動き始めた時刻。止まっているときは null
+
+// on: ここまでを足して、動かし続ける / それ以外: 足して止める。何度呼んでも、二重には足さない
+function runClock(on) {
+  try {
+    const now = performance.now();
+    if (clockFrom !== null && game.record.ms !== null) game.record.ms += Math.round(now - clockFrom);
+    clockFrom = on && game && !game.over && !document.hidden ? now : null;
+  } catch (_) {
+    // 計れなくても遊びは続ける。この回は、くらべられないだけ
+    clockFrom = null;
+    if (game) game.record.ms = null;
+  }
+}
+
+// ゲーム画面を離れるとき。ここまでの時間を残して止める
+function stopClock() {
+  if (!game) return;
+  runClock(false);
+  store.saveTime(game.course.id);
+}
+document.addEventListener("visibilitychange", () => (document.hidden ? stopClock() : runClock(true)));
+window.addEventListener("pagehide", stopClock);
+window.addEventListener("pageshow", () => runClock(true));
+
 // ---------------------------------------------------------------- コースを始める
 
 function leaveGame() {
+  stopClock();
   clearTimeout(clearTimer);
   endDrag();
   fingers.clear();
@@ -446,7 +484,7 @@ function leaveGame() {
 function startCourse(course) {
   leaveGame();
   const record = store.data.courses[course.id];
-  game = { course, record, slots: new Map(), hints: new Map(), missOn: 0, gap: minGap(course.items) };
+  game = { course, record, slots: new Map(), hints: new Map(), missOn: 0, gap: minGap(course.items), over: false };
   view.box = courseBox(course);
   // 町のコースでは、その町の名前だけを地図に出す
   for (const t of $("town-labels").children) {
@@ -487,6 +525,7 @@ function startCourse(course) {
   setRovingSlot(firstOpenSlot());
   select(trayCards()[0]);
   nudgeTray();
+  runClock(true);
 }
 
 // 「横に続きがある」ことを、最初に少し動かして見せる
@@ -511,7 +550,8 @@ function updateProgress() {
 }
 
 function restartCourse() {
-  Object.assign(game.record, { placed: [], miss: 0, hint: 0 });
+  runClock(false); // 前の回の時間が、新しい回に入らないように、先に止める
+  Object.assign(game.record, newRun());
   store.save();
   startCourse(game.course);
 }
@@ -590,6 +630,7 @@ el.hint.addEventListener("click", () => {
   }
   game.record.hint++;
   game.missOn = 0;
+  runClock(true);
   store.save();
   sound.play("hint");
   // 拡大していると候補が画面の外にあるかもしれないので、全体に戻す
@@ -636,7 +677,9 @@ function tryPlace(v, slot, viaKeyboard) {
     return;
   }
   game.record.miss++;
+  if (!game.record.missed.includes(v.id)) game.record.missed.push(v.id);
   game.missOn++;
+  runClock(true);
   store.save();
   sound.play("wrong");
   const card = cardOf(v.id);
@@ -671,6 +714,7 @@ function place(slot, viaKeyboard) {
   markSolved(slot);
   game.record.placed.push(v.id);
   if (!store.data.found.includes(v.id)) store.data.found.push(v.id);
+  runClock(true);
   store.save();
   sound.play("correct");
   if (!reducedMotion.matches) {
@@ -745,8 +789,21 @@ function starsFor(record, total) {
   return slips <= Math.ceil(total * 0.6) ? 2 : 1;
 }
 
+// いま終わった1回分を、記録を最初に戻す前に取っておく。作れなくても、クリアの処理は続ける
+function takeRun() {
+  game.over = true;
+  runClock(false);
+  try {
+    const { course, record } = game;
+    return { course: course.id, ms: record.ms, slips: record.miss + record.hint, missed: [...record.missed] };
+  } catch (_) {
+    return null;
+  }
+}
+
 function finish() {
   const { course, record } = game;
+  const run = takeRun();
   const total = course.items.length;
   const stars = starsFor(record, total);
   const nextCourse = COURSES[(COURSES.indexOf(course) + 1) % COURSES.length];
@@ -769,7 +826,7 @@ function finish() {
   );
   record.stars = Math.max(record.stars, stars);
   // 次に開いたときは最初から。画面の表示には影響しないよう、別の配列にする
-  Object.assign(record, { placed: [], miss: 0, hint: 0 });
+  Object.assign(record, newRun());
   store.save();
   $("done-num").textContent = total;
   el.askTail.textContent = "ぜんぶ置けました！";
@@ -778,6 +835,7 @@ function finish() {
   clearTimer = setTimeout(() => {
     hideToast();
     confetti();
+    document.dispatchEvent(new CustomEvent("clear-open", { detail: run })); // 「みんなの記録とくらべる」は minna.js が出す
     el.clear.showModal();
     $("next-stage").focus();
     sound.play("clear");

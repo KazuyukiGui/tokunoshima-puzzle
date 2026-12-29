@@ -1,10 +1,15 @@
 "use strict";
 
+// コース1回分の途中経過の、最初の状態。
+// ms: 遊んだ時間(ミリ秒)。計っていない回は null / missed: 正しい場所に置くまでに、まちがえた場所
+const newRun = () => ({ placed: [], miss: 0, hint: 0, ms: 0, missed: [] });
+
 // 遊んだ記録を端末(localStorage)に保存する。
 // プライベートブラウズなどで保存できないときも、そのまま遊べるようにする
 const store = (() => {
   const KEY = "tokunoshima-puzzle:v1";
   const count = (n) => (Number.isInteger(n) && n > 0 ? n : 0);
+  const list = (a) => (Array.isArray(a) ? [...new Set(a)] : []);
 
   // 壊れた記録や、データの変更で無くなったIDを読み込まないよう、必要なものだけ拾う
   function load() {
@@ -21,15 +26,16 @@ const store = (() => {
     };
     for (const c of COURSES) {
       const r = (raw.courses && raw.courses[c.id]) || {};
-      const ids = new Set(c.items.map((v) => v.id));
-      const placed = Array.isArray(r.placed) ? [...new Set(r.placed)].filter((id) => ids.has(id)) : [];
-      data.courses[c.id] = {
-        // 全部置き終わった記録が残っていたら、次は最初から
-        placed: placed.length < c.items.length ? placed : [],
-        miss: placed.length < c.items.length ? count(r.miss) : 0,
-        hint: placed.length < c.items.length ? count(r.hint) : 0,
-        stars: Math.min(3, count(r.stars)),
-      };
+      const inCourse = (id) => c.items.some((v) => v.id === id);
+      const placed = list(r.placed).filter(inCourse);
+      const run = data.courses[c.id] = { ...newRun(), stars: Math.min(3, count(r.stars)) };
+      // 全部置き終わった記録が残っていたら、次は最初から
+      if (placed.length === c.items.length) continue;
+      Object.assign(run, { placed, miss: count(r.miss), hint: count(r.hint), missed: list(r.missed).filter(inCourse) });
+      // 時間を計る前の版から途中だった回は、最後まで「計っていない」のままにする。置いた数が0でも、まちがいだけ残っていることがある
+      const started = placed.length > 0 || run.miss > 0 || run.hint > 0;
+      if (Number.isInteger(r.ms) && r.ms >= 0) run.ms = r.ms;
+      else if (started) run.ms = null;
     }
     return data;
   }
@@ -40,6 +46,17 @@ const store = (() => {
     data,
     save() {
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) { /* 保存できなくても続ける */ }
+    },
+    // 画面を離れるときに、遊んだ時間だけを書き足す。全体を保存すると、
+    // 古いタブを閉じただけで、別のタブで進めた図鑑や星が前の状態に戻ってしまう
+    saveTime(id) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY));
+        const run = data.courses[id];
+        if (String(raw.courses[id].placed) !== String(run.placed)) return; // 別のタブで先に進んでいる
+        raw.courses[id].ms = run.ms;
+        localStorage.setItem(KEY, JSON.stringify(raw));
+      } catch (_) { /* まだ何も保存していないか、保存できない */ }
     },
     erase() {
       const sound = data.sound;
