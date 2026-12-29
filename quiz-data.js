@@ -34,7 +34,7 @@ const WORD_NOTE = "島のことばは、集落によって違います。これ�
 const QUIZ = [
   // ----- 闘牛 -----
   {
-    id: "togyu-lose", genre: "闘牛", place: "s-nakusami", sources: [SOURCE.togyu],
+    id: "togyu-lose", genre: "闘牛", place: "s-nakusami", photo: "togyu-1895", sources: [SOURCE.togyu],
     q: "{徳之島|とくのしま}の/{闘牛|とうぎゅう}で、/負けになるのは/どんなとき？",
     a: ["先に背を向けたとき", "先に鳴いたとき", "角が相手にふれたとき"],
     story: "{角|つの}をつき合わせて力をくらべ、先に背を向けるか、にげた牛の負け。数秒で決まることもあれば、長く続くこともある。「{勢子|せこ}」とよばれる人が、そばで牛をはげます。",
@@ -46,7 +46,7 @@ const QUIZ = [
     story: "年に3回、体の重さごとに強さをきそう。いちばん重い組で勝ち上がった牛は「{横綱|よこづな}」とよばれる。{太鼓|たいこ}やラッパ、{指笛|ゆびぶえ}の{応援|おうえん}で、会場は大にぎわいになる。",
   },
   {
-    id: "togyu-nakusami", genre: "闘牛", place: "s-nakusami", sources: [SOURCE.nakusami],
+    id: "togyu-nakusami", genre: "闘牛", place: "s-nakusami", photo: "nakusami-1895", sources: [SOURCE.nakusami],
     q: "島では昔、/{闘牛|とうぎゅう}を/「なくさみ」と/よんだ。/もとの意味は？",
     a: ["なぐさめる", "なぐる", "なくす"],
     story: "畑しごとや毎日のくらしのつらさを、なぐさめてくれるもの。{闘牛|とうぎゅう}だけでなく、{島唄|しまうた}や魚つりも「なくさみ」とよんだ。今は{闘牛場|とうぎゅうじょう}「なくさみ館」の名前に残っている。",
@@ -58,7 +58,7 @@ const QUIZ = [
     story: "勝つと「ワイド{節|ぶし}」を歌い、牛の背にまたがってお祝いする。お正月や成人式、{卒業|そつぎょう}や{収穫|しゅうかく}など、お祝いのたびに{闘牛大会|とうぎゅうたいかい}が開かれる。",
   },
   {
-    id: "togyu-mawashi", genre: "闘牛", place: "s-kinen", sources: [SOURCE.togyu, SOURCE.isen],
+    id: "togyu-mawashi", genre: "闘牛", place: "s-kinen", photo: "bull", sources: [SOURCE.togyu, SOURCE.isen],
     q: "試合の前、/牛が/力士のように/身につけるものは？",
     a: ["{化粧|けしょう}まわし", "わらじ", "ちょうネクタイ"],
     story: "牛は家族のように、だいじに育てられる。毎日ブラシをかけ、{砂浜|すなはま}や浅い海を歩いて足をきたえる。{喜念浜|きねんはま}では、朝や夕方に散歩する牛に会えることも。",
@@ -66,25 +66,25 @@ const QUIZ = [
 
   // ----- クロウサギ -----
   {
-    id: "usagi-island", genre: "クロウサギ", place: "s-usagi", sources: [SOURCE.usagi, SOURCE.usagiHut],
+    id: "usagi-island", genre: "クロウサギ", place: "s-usagi", photo: "usagi", sources: [SOURCE.usagi, SOURCE.usagiHut],
     q: "アマミノクロウサギが/すんでいるのは、/どこ？",
     a: ["{徳之島|とくのしま}と{奄美大島|あまみおおしま}だけ", "日本じゅうの山", "{沖縄|おきなわ}とハワイ"],
     story: "世界で、この2つの島にしかいない。足は短く、{穴|あな}をほるのに向いた大きなつめをもつ。夜に活動する、国の{特別|とくべつ}{天然|てんねん}{記念物|きねんぶつ}。",
   },
   {
-    id: "usagi-mother", genre: "クロウサギ", place: "s-usagi", sources: [SOURCE.usagiHut],
+    id: "usagi-mother", genre: "クロウサギ", place: "s-usagi", photo: "usagi", sources: [SOURCE.usagiHut],
     q: "母ウサギは/{巣穴|すあな}から/出かけるとき、/中の子どもを/どうやって/守る？",
     a: ["入り口を土でふさぐ", "仲間に見はりをたのむ", "入り口に水をまく"],
     story: "土でふさいだうえに、草木でかくして出かける。子どもとは{離|はな}れてくらし、だいたい1日おきにもどって世話をする。一度にうむ子は、たいてい1{匹|ぴき}。",
   },
   {
-    id: "usagi-increase", genre: "クロウサギ", sources: [SOURCE.usagiCount, SOURCE.usagi],
+    id: "usagi-increase", genre: "クロウサギ", photo: "usagi", sources: [SOURCE.usagiCount, SOURCE.usagi],
     q: "島のクロウサギは、/2015年ごろから/大きくふえた。/助けになったと/考えられているのは？",
     a: ["{野生|やせい}化したネコへの{対策|たいさく}", "毎日のえさやり", "ほかの島からの引っこし"],
     story: "森でくらすようになったネコが、クロウサギをおそうことがある。{徳之島|とくのしま}では2014年度に{対策|たいさく}が始まり、{環境省|かんきょうしょう}は、その{効果|こうか}でふえたと考えている。",
   },
   {
-    id: "usagi-number", genre: "クロウサギ", sources: [SOURCE.usagiCount, SOURCE.usagi],
+    id: "usagi-number", genre: "クロウサギ", photo: "sign", sources: [SOURCE.usagiCount, SOURCE.usagi],
     q: "{徳之島|とくのしま}の/クロウサギは、/およそ/{何匹|なんびき}？/（2021年度の{推定|すいてい}）",
     a: ["約2,800{匹|ぴき}", "約30{匹|ぴき}", "約3万{匹|びき}"],
     story: "カメラやふんの数から計算した数で、1,500〜4,700{匹|ひき}ほどの{幅|はば}がある。車の{事故|じこ}は、クロウサギをおびやかす原因の一つ。夜の山道は、ゆっくり走ろう。",
@@ -92,19 +92,19 @@ const QUIZ = [
 
   // ----- 妖怪ケンムン -----
   {
-    id: "kenmun-tree", genre: "妖怪ケンムン", place: "s-gajumaru", sources: [SOURCE.gajumaru, SOURCE.isen],
+    id: "kenmun-tree", genre: "妖怪ケンムン", place: "s-gajumaru", photo: "gajumaru", sources: [SOURCE.gajumaru, SOURCE.isen],
     q: "{妖怪|ようかい}ケンムンが/すむと/いわれるのは、/何の木？",
     a: ["ガジュマル", "ソテツ", "マツ"],
     story: "ケンムンは、島に古くから伝わる{精霊|せいれい}。{伊仙町|いせんちょう}の{阿権|あごん}にある、{樹齢|じゅれい}300年といわれるガジュマルにも、{宿|やど}っているという。",
   },
   {
-    id: "kenmun-like", genre: "妖怪ケンムン", sources: [SOURCE.kenmun],
+    id: "kenmun-like", genre: "妖怪ケンムン", photo: "sumo-1895", sources: [SOURCE.kenmun],
     q: "ケンムンが/大好きだと/いわれることは？",
     a: ["{相撲|すもう}", "{昼寝|ひるね}", "かけっこ"],
     story: "{奄美|あまみ}の島々に伝わる{妖怪|ようかい}で、子どものように小さく、{髪|かみ}はまっ赤。人の手伝いをすることもあれば、森に入った人を道に{迷|まよ}わせることもあるという。",
   },
   {
-    id: "kenmun-okinawa", genre: "妖怪ケンムン", sources: [SOURCE.gajumaru],
+    id: "kenmun-okinawa", genre: "妖怪ケンムン", photo: "gajumaru", sources: [SOURCE.gajumaru],
     q: "ケンムンに/よく{似|に}た、/{沖縄|おきなわ}の/{精霊|せいれい}は？",
     a: ["キジムナー", "シーサー", "なまはげ"],
     story: "どちらも、ガジュマルの木にすむといわれる。ケンムンは魚や貝が好きで、漁の船に乗りこんだり、人をからかったりするという。",

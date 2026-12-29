@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>徳之島集落パズル</title>
-<meta name="description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
+<meta name="description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると島の写真や豆知識が見られる、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="徳之島集落パズル">
-<meta property="og:description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
+<meta property="og:description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると島の写真や豆知識が見られる、スマホで遊べる位置あてパズル。闘牛や妖怪の島クイズも。">
 <meta property="og:url" content="https://kazuyukigui.github.io/tokunoshima-puzzle/">
 <meta property="og:image" content="https://kazuyukigui.github.io/tokunoshima-puzzle/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -80,6 +80,7 @@
             集落の配置は<b>遊びやすさのためデフォルメ</b>してあり、行政上・地理上の正確な位置を示すものではありません。
             豆知識と島クイズは、各町・公的機関・観光団体の公開資料を参照しています。
           </p>
+          <p>写真は、撮影者が使用を認めて公開している物と、環境省の物を、切り抜きと縮小をして使っています（なくさみ館の写真は、明るさも直しました）。撮影者と使用条件は、写真のそばに書いています。条件の全文: <a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>・<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>・<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>・<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>・<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0</a>・<a href="https://creativecommons.org/publicdomain/mark/1.0/deed.ja" target="_blank" rel="noopener">パブリックドメイン</a>・<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener">公共データ利用規約</a></p>
           <p>
             遊んだ記録は、お使いの端末（ブラウザ）の中に保存されます。
             <button type="button" id="erase" class="text-button">記録をすべて消す</button>
@@ -117,7 +118,7 @@
 
           <p class="meta">
             地図データ: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<br>
-            最終更新: 2026年12月29日
+            最終更新: 2026年12月30日
           </p>
         </div>
       </details>
@@ -169,6 +170,7 @@
           <p class="toast-note"></p>
           <p class="toast-caution"></p>
         </div>
+        <p class="toast-credit"></p>
         <a class="map-link" target="_blank" rel="noopener">地図アプリで見る</a>
         <button type="button" class="toast-close" aria-label="説明を閉じる">×</button>
       </div>
@@ -231,7 +233,7 @@
       <h2 tabindex="-1">島の図鑑</h2>
       <span class="count"><b id="zukan-found"></b> / <span id="zukan-total"></span></span>
     </header>
-    <p class="zukan-lead">地図に正しく置けた場所の豆知識と、島クイズで読んだ話が、ここに集まります。</p>
+    <p class="zukan-lead">地図に正しく置けた場所の写真や豆知識と、島クイズで読んだ話が、ここに集まります。</p>
     <div id="zukan-list"></div>
   </div>
 
@@ -262,14 +264,15 @@
   <button type="button" class="secondary" id="confirm-no">やめる</button>
 </dialog>
 
-<script src="map-paths.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="quiz-data.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="sound.js?v=4"></script>
-<script src="game.js?v=4"></script>
-<script src="quiz.js?v=4"></script>
-<script src="minna.js?v=4" async></script>
+<script src="map-paths.js?v=5"></script>
+<script src="data.js?v=5"></script>
+<script src="quiz-data.js?v=5"></script>
+<script src="photos.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script src="sound.js?v=5"></script>
+<script src="game.js?v=5"></script>
+<script src="quiz.js?v=5"></script>
+<script src="minna.js?v=5" async></script>
 <script>
 (function () {
   var f = document.getElementById('note-form');
