@@ -552,7 +552,7 @@ function updateProgress() {
 function restartCourse() {
   runClock(false); // 前の回の時間が、新しい回に入らないように、先に止める
   Object.assign(game.record, newRun());
-  store.save();
+  store.save(game.course.id);
   startCourse(game.course);
 }
 
@@ -631,7 +631,7 @@ el.hint.addEventListener("click", () => {
   game.record.hint++;
   game.missOn = 0;
   runClock(true);
-  store.save();
+  store.save(game.course.id);
   sound.play("hint");
   // 拡大していると候補が画面の外にあるかもしれないので、全体に戻す
   fitView();
@@ -680,7 +680,7 @@ function tryPlace(v, slot, viaKeyboard) {
   if (!game.record.missed.includes(v.id)) game.record.missed.push(v.id);
   game.missOn++;
   runClock(true);
-  store.save();
+  store.save(game.course.id);
   sound.play("wrong");
   const card = cardOf(v.id);
   for (const n of [card, slot.g]) {
@@ -715,7 +715,7 @@ function place(slot, viaKeyboard) {
   game.record.placed.push(v.id);
   if (!store.data.found.includes(v.id)) store.data.found.push(v.id);
   runClock(true);
-  store.save();
+  store.save(game.course.id);
   sound.play("correct");
   if (!reducedMotion.matches) {
     const ripple = makeSvg("circle", { class: "ripple", r: 10 });
@@ -827,7 +827,7 @@ function finish() {
   record.stars = Math.max(record.stars, stars);
   // 次に開いたときは最初から。画面の表示には影響しないよう、別の配列にする
   Object.assign(record, newRun());
-  store.save();
+  store.save(course.id);
   $("done-num").textContent = total;
   el.askTail.textContent = "ぜんぶ置けました！";
   el.askSub.textContent = "印をタップすると、豆知識が読めます";

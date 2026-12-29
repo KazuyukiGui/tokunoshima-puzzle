@@ -10,6 +10,7 @@ const store = (() => {
   const KEY = "tokunoshima-puzzle:v1";
   const count = (n) => (Number.isInteger(n) && n > 0 ? n : 0);
   const list = (a) => (Array.isArray(a) ? [...new Set(a)] : []);
+  const both = (a, b) => [...new Set([...a, ...b])];
 
   // 壊れた記録や、データの変更で無くなったIDを読み込まないよう、必要なものだけ拾う
   function load() {
@@ -40,23 +41,31 @@ const store = (() => {
     return data;
   }
 
+  function write(records) {
+    try { localStorage.setItem(KEY, JSON.stringify(records)); } catch (_) { /* 保存できなくても続ける */ }
+  }
+
   const data = load();
 
+  // どちらも、保存されている最新の記録を読み直し、このタブで変わった分だけを書く。
+  // このタブが覚えている全体を書くと、古いタブで遊んだときに、別のタブで進めた図鑑や星が消える
   return {
     data,
-    save() {
-      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) { /* 保存できなくても続ける */ }
+    // id: いま遊んでいるコース。ほかのコースの途中経過は、最新のまま残す
+    save(id) {
+      const latest = load();
+      const run = data.courses[id];
+      if (run) latest.courses[id] = { ...run, stars: Math.max(run.stars, latest.courses[id].stars) };
+      write({ ...latest, sound: data.sound, found: both(data.found, latest.found), stories: both(data.stories, latest.stories) });
     },
-    // 画面を離れるときに、遊んだ時間だけを書き足す。全体を保存すると、
-    // 古いタブを閉じただけで、別のタブで進めた図鑑や星が前の状態に戻ってしまう
+    // 画面を離れるときに、遊んだ時間だけを書き足す
     saveTime(id) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY));
-        const run = data.courses[id];
-        if (String(raw.courses[id].placed) !== String(run.placed)) return; // 別のタブで先に進んでいる
-        raw.courses[id].ms = run.ms;
-        localStorage.setItem(KEY, JSON.stringify(raw));
-      } catch (_) { /* まだ何も保存していないか、保存できない */ }
+      const latest = load();
+      const run = data.courses[id];
+      const saved = latest.courses[id];
+      if (["placed", "miss", "hint"].some((key) => String(run[key]) !== String(saved[key]))) return; // 別のタブで進んでいる
+      saved.ms = run.ms;
+      write(latest);
     },
     erase() {
       const sound = data.sound;
