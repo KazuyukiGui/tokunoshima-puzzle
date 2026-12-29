@@ -1,3 +1,4 @@
+// ゲームのデータ: 集落マスタ・観光スポット・コース定義
 // 徳之島 集落マスタ（公式集落区分ベース: 徳之島町26/天城町11/伊仙町20 = 57カード）
 // 集落一覧の出典: 徳之島町 集落別人口表(30集落)・伊仙町公式(31集落を20地域に統合)・Wikipedia天城町(11大字)
 //   徳之島町は 亀津=南区+中区+北区+東区 / 大原=大原1+大原2 の統合で30→26。
@@ -78,4 +79,42 @@ const VILLAGES = [
   { id: "yaezo", name: "八重竿", kana: "やえぞう", town: "isen", x: 40.6, y: 111.8   , note: "県道沿いにほぼ実物大の闘牛模型が立つ" },
   { id: "saben", name: "佐弁", kana: "さべん", town: "isen", x: 65.4, y: 137.5   , note: "約2400年前のトマチン遺跡。人骨やヒスイが出土" },
   { id: "kinen", name: "喜念", kana: "きねん", town: "isen", x: 68.6, y: 135.1   , note: "約1kmの砂丘が続く喜念浜。夕方は闘牛の散歩も" },
+];
+
+// ===== 観光スポット（15か所）=====
+// 座標: 各町公式・観光連盟・観光庁の地図の経緯度を tools/proj.json の式で viewBox 座標に変換（集落のような間隔調整はしていない）
+// note / source: 出典つきの説明だけを載せる（village-notes-design.md と同じ決まり）。位置の根拠は spots-notes.md
+// lat/lng があるものは、地図アプリをその地点で開く。無いものは名前で検索する
+// noMap: true は個人宅にあるため、地図アプリへのリンクを出さない
+const SPOTS = [
+  // ----- 天城町 -----
+  { id: "s-mushiroze", name: "ムシロ瀬", kana: "むしろぜ", town: "amagi", x: 15.7, y: 6.4, lat: 27.8934, lng: 128.8964, note: "岩がむしろ（ござ）を敷いたように見えることが、名前の由来。", source: "https://www.town.amagi.lg.jp/tourism/mushiroze.html" },
+  { id: "s-yonama", name: "与名間ビーチ", kana: "よなまビーチ", town: "amagi", x: 10.3, y: 21.4, lat: 27.8693, lng: 128.8866, note: "夕日の名所。6月のトライアスロンは、この海からスタートする。", source: "https://www.tokunoshima-kanko.com/tourist_spot/yonama-beach/" },
+  { id: "s-unbuki", name: "ウンブキ", kana: "うんぶき", town: "amagi", x: 7.2, y: 47.8, lat: 27.8270, lng: 128.8811, note: "約400m先の海底とつながる洞くつ。ウンブキアナゴの名の由来。", source: "https://www.tokunoshima-kanko.com/tourist_spot/unbuki/" },
+  { id: "s-innojofuta", name: "犬の門蓋", kana: "いんのじょうふた", town: "amagi", x: 10.9, y: 63.3, lat: 27.8023, lng: 128.8877, note: "めがねの形をした「メガネ岩」が目印。冬はクジラが見えることも。", source: "https://www.town.amagi.lg.jp/tourism/innojofuta.html" },
+  { id: "s-usagi", name: "クロウサギ観察小屋", kana: "アマミノクロウサギかんさつごや", town: "amagi", x: 41.2, y: 71.1, lat: 27.7897, lng: 128.9425, note: "徳之島と奄美大島だけにすむウサギを見守る小屋。見学は要予約。", source: "https://www.town.amagi.lg.jp/tourism/amaminokurousagi-kansatsugoya.html" },
+  // ----- 徳之島町 -----
+  { id: "s-kanami", name: "金見崎ソテツトンネル", kana: "かなみざきソテツトンネル", town: "tokunoshima", x: 54.6, y: 8.4, lat: 27.8902, lng: 128.9667, note: "ソテツの並木が約200m続く。もとは畑を海風から守る木だった。", source: "https://www.tokunoshima-town.org/omotenashikanko/kanko/area/kanami.html" },
+  { id: "s-aze", name: "畦プリンスビーチ", kana: "あぜプリンスビーチ", town: "tokunoshima", x: 56.3, y: 34.6, lat: 27.8482, lng: 128.9698, note: "約1.5kmの白い砂浜。1972年の皇太子ご夫妻の来島が名の由来。", source: "https://www.tokunoshima-town.org/omotenashikanko/kanko/area/aze.html" },
+  { id: "s-sekai", name: "世界遺産センター", kana: "とくのしませかいいさんセンター", town: "tokunoshima", x: 47.8, y: 48.0, lat: 27.8268, lng: 128.9545, note: "世界自然遺産の島の自然を、ジオラマや映像で学べる。", source: "https://www.tokunoshima-town.org/omotenashikanko/kankouspot/tokunosimasekaisizennisannsennta-.html" },
+  { id: "s-inokawadake", name: "井之川岳", kana: "いのかわだけ", town: "tokunoshima", x: 63.7, y: 78.0, lat: 27.7787, lng: 128.9832, note: "標高645m、島でいちばん高い山。奄美群島では2番目の高さ。", source: "https://www.tokunoshima-kanko.com/tourist_spot/inokawadake/" },
+  { id: "s-gorilla", name: "ゴリラ岩", kana: "ゴリラいわ", town: "tokunoshima", x: 80.2, y: 118.8, lat: 27.7134, lng: 129.0131, note: "波と風がけずってできた、ゴリラの横顔そっくりの岩。", source: "https://www.tokunoshima-town.org/omotenashikanko/kankouspot/goriraiwa.html" },
+  // ----- 伊仙町 -----
+  { id: "s-inutabu", name: "犬田布岬", kana: "いぬたぶみさき", town: "isen", x: 7.2, y: 112.2, lat: 27.7240, lng: 128.8810, note: "断崖が続く夕日の名所。戦艦大和の慰霊塔が立つ。", source: "https://www.mlit.go.jp/tagengo-db/R5-00539.html" },
+  { id: "s-seta", name: "瀬田海海浜公園", kana: "せたうみかいひんこうえん", town: "isen", x: 29.5, y: 140.3, note: "サンゴ礁をくりぬいた海のプール。深さは50〜100cm。", source: "https://www.mlit.go.jp/tagengo-db/R5-00552.html" },
+  { id: "s-gajumaru", name: "300年ガジュマル", kana: "さんびゃくねんガジュマル", town: "isen", x: 29.2, y: 124.5, noMap: true, note: "樹齢300年といわれる大木。ケンムンがすむという言い伝えも。", caution: "個人のお宅の庭にあります。敷地には入らないでください。", source: "http://www.tokunoshima-kanko.com/tourist_spot/300years-gajumaru/" },
+  { id: "s-nakusami", name: "徳之島なくさみ館", kana: "とくのしまなくさみかん", town: "isen", x: 62.9, y: 136.2, lat: 27.6855, lng: 128.9818, note: "雨でも楽しめる闘牛場。1月・5月・10月に全島大会がある。", source: "https://www.mlit.go.jp/tagengo-db/R5-00535.html" },
+  { id: "s-kinen", name: "喜念浜", kana: "きねんはま", town: "isen", x: 71.9, y: 136.1, note: "東を向いた白い砂浜。海からのぼる朝日が見られる。", source: "https://www.mlit.go.jp/tagengo-db/R5-00554.html" },
+];
+
+// ===== コース =====
+// unit: 数えるときの言い方 / title: 全部置けたときの称号
+const FIRST_IDS = ["kametsu", "hetono", "isen", "tete", "inokawa", "inutabu"];
+const COURSES = [
+  { id: "first", name: "はじめての徳之島", sub: "まずは6つの集落から", unit: "集落", title: "島デビュー", items: FIRST_IDS.map((id) => VILLAGES.find((v) => v.id === id)) },
+  { id: "spot", name: "観光スポット", sub: "海・山・闘牛の名所めぐり", unit: "か所", title: "島めぐり名人", items: SPOTS },
+  { id: "amagi", name: "天城町", sub: "あまぎちょう", unit: "集落", title: "天城町マスター", items: VILLAGES.filter((v) => v.town === "amagi") },
+  { id: "isen", name: "伊仙町", sub: "いせんちょう", unit: "集落", title: "伊仙町マスター", items: VILLAGES.filter((v) => v.town === "isen") },
+  { id: "tokunoshima", name: "徳之島町", sub: "とくのしまちょう", unit: "集落", title: "徳之島町マスター", items: VILLAGES.filter((v) => v.town === "tokunoshima") },
+  { id: "all", name: "全島", sub: "3つの町をまるごと", unit: "集落", title: "徳之島マスター", items: VILLAGES },
 ];
