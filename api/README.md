@@ -77,7 +77,7 @@ DB の id・鍵は、リポジトリに書きません。id は配備のとき�
      SELECT course, n AS c, 0 AS t, 0 AS m FROM clears UNION ALL SELECT course, 0, n, 0 FROM times UNION ALL SELECT course, 0, 0, n FROM misses
    ) GROUP BY course;
    ```
-3. **集め直す**（例: はじめての徳之島）。3つの表を必ずいっしょに消す
+3. **集め直す**（例: はじめての徳之島）。3つの表を必ず1回の命令でいっしょに消す（途中で失敗すると、全部取り消される）
    ```sql
    DELETE FROM clears WHERE course = 'first'; DELETE FROM times WHERE course = 'first'; DELETE FROM misses WHERE course = 'first';
    ```

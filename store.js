@@ -20,9 +20,9 @@ const store = (() => {
     const known = new Set([...VILLAGES, ...SPOTS].map((v) => v.id));
     const data = {
       sound: raw.sound === true,
-      found: Array.isArray(raw.found) ? [...new Set(raw.found)].filter((id) => known.has(id)) : [],
+      found: list(raw.found).filter((id) => known.has(id)),
       // 島クイズで読んだ話
-      stories: Array.isArray(raw.stories) ? [...new Set(raw.stories)].filter((id) => QUIZ.some((q) => q.id === id)) : [],
+      stories: list(raw.stories).filter((id) => QUIZ.some((q) => q.id === id)),
       courses: {},
     };
     for (const c of COURSES) {
@@ -47,7 +47,7 @@ const store = (() => {
 
   const data = load();
 
-  // どちらも、保存されている最新の記録を読み直し、このタブで変わった分だけを書く。
+  // save も saveTime も、保存されている最新の記録を読み直し、このタブで変わった分だけを書く。
   // このタブが覚えている全体を書くと、古いタブで遊んだときに、別のタブで進めた図鑑や星が消える
   return {
     data,
