@@ -29,7 +29,8 @@ Cloudflare Workers と D1（どちらも無料プラン）で動きます。止�
 数えた後の失敗かもしれない 500 には付きません。
 
 ### `GET /v1/totals`
-`{ "clears": { "first": 48 }, "misses": { "first": { "tete": 5 } } }`。最大5分前の合計です。
+`{ "clears": { "first": 48 }, "misses": { "first": { "tete": 5 } } }`。
+API とブラウザがそれぞれ5分ずつ覚えるので、最大で10分ほど前の合計です。
 
 ## 1日の点数
 無料枠（1日に書き10万行・読み500万行。UTC の0時に戻る）を使い切らないための目安です。
@@ -66,23 +67,24 @@ DB の id・鍵は、リポジトリに書きません。id は配備のとき�
 時間はブラウザが測るので、作り物の記録を完全には防げません。1回分だけを選んで消すこともできません（合計しか無いため）。
 直す単位は「コースまるごと」です。`wrangler d1 execute tokunoshima-minna --remote --command "…"` で動かします。
 
-1. **止める**（今日だけ）。1分待つ（処理中の送信が終わるのを待つ）
+1. **止める**。1分待つ（処理中の送信が終わるのを待つ）。日本時間の朝9時（UTC の0時）に自動で戻るので、朝9時をまたぐときはもう一度止める
    ```sql
    INSERT INTO quota VALUES (1, date('now'), 50000) ON CONFLICT(id) DO UPDATE SET day = date('now'), used = 50000;
    ```
 2. **見る**。`記録` と `時間` は同じ数、`最多のまちがい` は `記録` 以下のはず
    ```sql
-   SELECT c.course, c.n AS 記録, (SELECT SUM(n) FROM times t WHERE t.course = c.course) AS 時間, (SELECT MAX(n) FROM misses m WHERE m.course = c.course) AS 最多のまちがい FROM clears c;
+   SELECT course, SUM(c) AS 記録, SUM(t) AS 時間, MAX(m) AS 最多のまちがい FROM (
+     SELECT course, n AS c, 0 AS t, 0 AS m FROM clears UNION ALL SELECT course, 0, n, 0 FROM times UNION ALL SELECT course, 0, 0, n FROM misses
+   ) GROUP BY course;
    ```
 3. **集め直す**（例: はじめての徳之島）。3つの表を必ずいっしょに消す
    ```sql
    DELETE FROM clears WHERE course = 'first'; DELETE FROM times WHERE course = 'first'; DELETE FROM misses WHERE course = 'first';
    ```
-   7日以内なら、DB 全体を前の時刻に戻すこともできます（`wrangler d1 time-travel restore tokunoshima-minna --timestamp=…`）。後の正しい記録も消え、点数も戻るので、その日は 1 をもう一度動かして止めておきます
+   7日以内なら、DB 全体を前の時刻に戻すこともできます（`wrangler d1 time-travel restore tokunoshima-minna --timestamp=…`）。後の正しい記録も消え、点数も戻るので、1 をもう一度動かして止めておきます
 4. **もう一度配備する**。実行場所が覚えていた合計（最大5分）を捨てるため
-5. **受け付けを戻す**（その日のうちに戻すとき）
-   ```sql
-   UPDATE quota SET used = 0;
-   ```
+
+受け付けは、次の朝9時に自動で戻るのを待ちます。
+その場で点数を0に戻すと、1日の点数を2回使えてしまい、無料枠を超えることがあります。
 
 ずっと止めるなら、API を消します: `npx wrangler delete --name tokunoshima-api`。サイトは「送れたか確認できませんでした」「いまは見られません」と出すだけになります。

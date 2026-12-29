@@ -130,6 +130,7 @@ test("同時に20回送っても、合計は正確に20ずつ増える", async (
   assert.deepEqual(all.map((r) => r.count).sort((a, b) => a - b), Array.from({ length: 20 }, (_, i) => i + 1));
   assert.ok(all.every((r) => r.rank === 1)); // 全員同じ時間
   assert.deepEqual(sums(), { clears: 20, times: 20, misses: 40, used: 400 });
+  assert.deepEqual(sql("SELECT place, n FROM misses ORDER BY place"), [...ok.missed].sort().map((place) => ({ place, n: 20 })));
 });
 
 test("1日の点数: 残り5回分に20回が同時に来ても、5回だけ受け付ける", async () => {

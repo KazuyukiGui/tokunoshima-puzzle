@@ -2,7 +2,8 @@
 
 // みんなの記録。通信するのは、「みんなの記録とくらべる」を押したときと「みんなが迷う場所」を開いたときだけ。
 // パズル本体(game.js)は合図(CustomEvent)を出すだけで、返事を待たない。
-// このファイルが読めなくても、中で失敗しても、遊びは止まらない。API の説明は api/README.md
+// このファイルが読めなくても、中で失敗しても、遊びは止まらない。最初の画面も、これを待たずに出る。
+// API の説明は api/README.md
 (() => {
   const API = "https://tokunoshima-api.guikazu.workers.dev/v1/";
   const WAIT = 10000; // 返事を待つ時間(ミリ秒)
@@ -43,8 +44,8 @@
     current = e.detail;
     box.hidden = !current;
     if (!current) return;
-    if (current.ms === null) box.replaceChildren(note("今回は、前のつづきから/遊んだので、/くらべられません。/つぎのゲームから/くらべられます。"));
-    else offer(current, "コース・/遊んだ時間・/まちがいとヒントの回数・/まちがえた場所を/送ります。/名前は送りません。");
+    if (current.ms === null) show(note("今回は、前のつづきから/遊んだので、/くらべられません。/つぎのゲームから/くらべられます。"));
+    else offer(current, "コース・/遊んだ時間・/まちがいの/場所と回数・/ヒントの回数を/送ります。/名前は送りません。");
   });
 
   $("clear").addEventListener("close", () => {
@@ -57,22 +58,21 @@
     const button = make("button", "secondary", "みんなの記録とくらべる");
     button.type = "button";
     button.addEventListener("click", () => send(run), { once: true });
-    box.replaceChildren(button, note(text));
-    return button;
+    show(button, note(text));
   }
 
-  // 押したボタンが消えるので、読み上げとキーボードの位置を、結果の出る場所へ移す
+  // 中身を入れかえる。画面が伸び縮みして下のボタンが動かないよう、前の高さを保つ。
+  // 押したボタンは消えるので、ここを操作していたときは、読み上げとキーボードの位置を新しい中身へ移す
   function show(...nodes) {
+    const here = box.contains(document.activeElement);
+    box.style.minHeight = `${box.offsetHeight}px`;
     box.replaceChildren(...nodes);
-    box.focus({ preventScroll: true });
+    if (here) (box.querySelector("button") || box).focus({ preventScroll: true });
   }
 
   async function send(run) {
     const refused = "いまは、くらべられません。/ゲームはこのまま遊べます。";
-    if (navigator.onLine === false) {
-      offer(run, refused).focus({ preventScroll: true });
-      return;
-    }
+    if (navigator.onLine === false) return offer(run, refused);
     show(note("くらべています…"));
     const res = await call("clears", {
       method: "POST",
@@ -89,7 +89,7 @@
     if (res && res.ok && Number.isInteger(body.count) && Number.isInteger(body.rank) && body.rank >= 1 && body.rank <= body.count) {
       showRank(run, body);
     } else if (body.counted === false) {
-      offer(run, refused).focus({ preventScroll: true });
+      offer(run, refused);
     } else {
       // 数えられたかもしれないので、もう一度は送らせない(1回のクリアを2回数えないため)
       show(note("記録を送れたか/確認できませんでした。/ゲームはこのまま遊べます。"));
@@ -144,12 +144,14 @@
       const row = { v, seen: 0, wrong: 0 };
       for (const c of COURSES) {
         if (!c.items.includes(v)) continue;
-        row.seen += count(body.clears[c.id]);
-        row.wrong += count((body.misses[c.id] || {})[v.id]);
+        const seen = count(body.clears[c.id]);
+        const wrong = count((body.misses[c.id] || {})[v.id]);
+        row.seen += seen;
+        row.wrong += wrong <= seen ? wrong : NaN; // まちがいは、1回の記録につき1まで
       }
       return row;
     });
-    if (!rows.every((r) => r.wrong <= r.seen)) return null; // NaN もここで落ちる
+    if (rows.some((r) => Number.isNaN(r.wrong))) return null;
     return rows
       .filter((r) => r.seen >= ENOUGH && r.wrong > 0)
       .sort((a, b) => b.wrong / b.seen - a.wrong / a.seen || b.wrong - a.wrong)
@@ -177,4 +179,7 @@
     });
     return ol;
   }
+
+  // 本体はこのファイルを待たずに始まるので、もうこの画面が開いていることがある
+  if (!$("minna").hidden) read();
 })();
