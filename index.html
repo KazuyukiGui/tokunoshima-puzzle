@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>徳之島集落パズル</title>
-<meta name="description" content="徳之島の全57集落、どこにあるか分かる？正解すると出典つきの豆知識が読める、スマホで遊べる位置あてパズル。">
+<meta name="description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="徳之島集落パズル">
-<meta property="og:description" content="徳之島の全57集落、どこにあるか分かる？正解すると出典つきの豆知識が読める、スマホで遊べる位置あてパズル。">
+<meta property="og:description" content="徳之島の集落57か所と観光スポット15か所、どこにあるか分かる？正解すると豆知識が読める、スマホで遊べる位置あてパズル。">
 <meta property="og:url" content="https://kazuyukigui.github.io/tokunoshima-puzzle/">
 <meta property="og:image" content="https://kazuyukigui.github.io/tokunoshima-puzzle/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,93 +15,79 @@
 <meta property="og:site_name" content="徳之島集落パズル">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff6e4">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+
+<!-- くり返し使う絵: アマミノクロウサギ -->
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="usagi" viewBox="0 0 100 92">
+    <ellipse cx="35" cy="20" rx="8" ry="17" fill="#4a3a30" transform="rotate(-14 35 20)"/>
+    <ellipse cx="59" cy="19" rx="8" ry="17" fill="#4a3a30" transform="rotate(12 59 19)"/>
+    <ellipse cx="35.5" cy="22" rx="3.6" ry="11" fill="#c98f7a" transform="rotate(-14 35.5 22)"/>
+    <ellipse cx="58.5" cy="21" rx="3.6" ry="11" fill="#c98f7a" transform="rotate(12 58.5 21)"/>
+    <circle cx="87" cy="70" r="7" fill="#6b5546"/>
+    <ellipse cx="60" cy="67" rx="30" ry="23" fill="#4a3a30"/>
+    <ellipse cx="45" cy="48" rx="27" ry="23" fill="#574539"/>
+    <ellipse cx="42" cy="58" rx="13" ry="9" fill="#8a7060"/>
+    <circle cx="32" cy="45" r="3.6" fill="#1d1511"/><circle cx="33.2" cy="43.8" r="1.2" fill="#fff"/>
+    <circle cx="54" cy="45" r="3.6" fill="#1d1511"/><circle cx="55.2" cy="43.8" r="1.2" fill="#fff"/>
+    <path d="M39.5 53h6l-3 3.400z" fill="#e9a08c"/>
+    <path d="M42.5 56.400v2.600m0 0q-3 3-6 .8m6-.8q3 3 6 .8" fill="none" stroke="#2c211b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="26" cy="54" r="4" fill="#d98a74" opacity=".55"/><circle cx="60" cy="54" r="4" fill="#d98a74" opacity=".55"/>
+    <ellipse cx="38" cy="86" rx="9" ry="5" fill="#574539"/><ellipse cx="66" cy="87" rx="13" ry="5" fill="#574539"/>
+  </symbol>
+</svg>
+
 <div id="app">
-  <header>
-    <h1>徳之島<span class="accent">集落</span>パズル</h1>
-    <p class="tagline">カードを地図の○へドラッグ、またはタップして地図をタップ</p>
-    <p class="tagline kbd-hint">キーボード: <b>Tab</b> で移動 / <b>矢印</b> で選ぶ / <b>Enter</b> で決定 / <b>Esc</b> で取り消し</p>
-    <nav id="stage-tabs" aria-label="ステージ選択"></nav>
-  </header>
 
-  <main>
-    <div id="status">
-      <div class="status-row">
-        <span class="remaining">のこり <b id="remaining-num"></b> 集落</span>
-        <span class="progress-text" id="progress-text"></span>
+  <!-- ========== ホーム ========== -->
+  <div id="home" class="screen">
+    <header class="hero">
+      <div class="hero-text">
+        <h1 tabindex="-1">徳之島<br><span class="accent">集落</span>パズル</h1>
+        <p class="hero-lead">集落や名所の名前を<br>地図の正しい場所へ</p>
       </div>
-      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
-      <div id="town-chips" hidden></div>
-    </div>
+      <svg id="hero-map" viewBox="0 0 100 157.5" aria-hidden="true"></svg>
+      <svg class="hero-usagi" aria-hidden="true"><use href="#usagi"/></svg>
+    </header>
 
-    <div id="map-wrap">
-      <svg id="map" viewBox="8 0 84 157.5" role="group" aria-label="徳之島の地図">
-        <defs>
-          <linearGradient id="land" x1="0.2" y1="0" x2="0.8" y2="1">
-            <stop offset="0" stop-color="#b6d886"/>
-            <stop offset="1" stop-color="#9fca6d"/>
-          </linearGradient>
-          <clipPath id="islclip"><path id="island-clip" d=""/></clipPath>
-          <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0.8" stdDeviation="0.9" flood-color="#0b5f70" flood-opacity="0.35"/>
-          </filter>
-        </defs>
-        <g id="shore" class="shore" aria-hidden="true"></g>
-        <path id="island" d="" filter="url(#lift)"/>
-        <g id="contours" class="contours" clip-path="url(#islclip)" aria-hidden="true"></g>
-        <g id="borders" aria-hidden="true"></g>
-        <g id="town-labels" aria-hidden="true">
-          <text x="34" y="17" class="town-label">徳之島町</text>
-          <text x="19" y="26" class="town-label">天城町</text>
-          <text x="30" y="140" class="town-label">伊仙町</text>
-        </g>
-        <g id="slots" role="group" aria-label="地図上の配置場所"></g>
-      </svg>
-      <div id="toast" hidden role="status">
-        <div class="toast-head">
-          <span class="dot"></span>
-          <span class="toast-name"></span>
-          <span class="toast-kana"></span>
-          <span class="toast-town"></span>
-        </div>
-        <p class="toast-note" hidden></p>
-      </div>
-    </div>
-  </main>
+    <a id="zukan-link" href="#zukan">
+      <span class="zukan-main"><b>島の図鑑</b><span id="home-title"></span></span>
+      <span class="zukan-count"><b id="home-found"></b> / <span id="home-total"></span></span>
+    </a>
 
-  <div id="tray-panel">
-    <div class="tray-head">
-      <span class="tray-title">集落カード</span>
-      <span class="tray-rule"></span>
-      <span class="tray-hint">よこにスクロール</span>
-      <span class="tray-hint kbd-hint">Enterで選ぶ</span>
-    </div>
-    <div id="tray-wrap">
-      <div id="tray" role="group" aria-label="集落カード"></div>
-    </div>
-  </div>
+    <h2 class="section-title">コースをえらぶ</h2>
+    <nav id="courses" aria-label="コース"></nav>
 
-  <footer id="about">
-    <details>
-      <summary>このゲームについて・情報をお寄せください</summary>
-      <div class="about-body">
-        <p>
-          このゲームは、<b>徳之島出身の個人</b>が、集落名や地域への関心を持つきっかけとして制作したものです。
-          自治体・観光団体による監修を受けたものではありません。
-        </p>
-        <p>
-          集落の配置は<b>遊びやすさのためデフォルメ</b>してあり、行政上・地理上の正確な位置を示すものではありません。
-          豆知識は各町・公的機関の公開資料を参照しています。
-        </p>
-        <p class="ask">
-          地域で使われる<b>呼び名</b>、<b>近年の変化</b>、<b>残しておきたい思い出</b>などをご存じでしたら、
-          ぜひお知らせください。明らかな誤記も、確認のうえ修正します。
-        </p>
+    <button type="button" class="sound-row" data-sound><span>効果音</span><span class="switch" aria-hidden="true"></span></button>
+
+    <footer id="about">
+      <details>
+        <summary>このゲームについて・情報をお寄せください</summary>
+        <div class="about-body">
+          <p>
+            このゲームは、<b>徳之島出身の個人</b>が、集落名や地域への関心を持つきっかけとして制作したものです。
+            自治体・観光団体による監修を受けたものではありません。
+          </p>
+          <p>
+            集落の配置は<b>遊びやすさのためデフォルメ</b>してあり、行政上・地理上の正確な位置を示すものではありません。
+            豆知識は各町・公的機関・観光団体の公開資料を参照しています。
+          </p>
+          <p>
+            遊んだ記録は、お使いの端末（ブラウザ）の中にだけ保存されます。
+            <button type="button" id="erase" class="text-button">記録をすべて消す</button>
+          </p>
+          <p class="ask">
+            地域で使われる<b>呼び名</b>、<b>近年の変化</b>、<b>残しておきたい思い出</b>などをご存じでしたら、
+            ぜひお知らせください。明らかな誤記も、確認のうえ修正します。
+          </p>
 
         <form id="note-form">
           <p class="form-note">
@@ -128,29 +114,113 @@
           </p>
         </form>
 
-        <p class="meta">最終更新: 2026年8月9日</p>
+          <p class="meta">
+            地図データ: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<br>
+            最終更新: 2026年12月29日
+          </p>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <!-- ========== ゲーム ========== -->
+  <div id="play" class="screen" hidden>
+    <header class="bar">
+      <a class="icon-button" href="#" data-back aria-label="コース選びにもどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h2 id="course-name" tabindex="-1"></h2>
+      <span class="count"><b id="done-num"></b> / <span id="total-num"></span></span>
+      <button type="button" class="icon-button" id="restart" aria-label="このコースを最初からやり直す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 107-7H7m3-3L7 5l3 3"/></svg></button>
+      <button type="button" class="icon-button" data-sound aria-label="効果音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="wave" d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="mute" d="M17 9.500l5 5m0-5l-5 5"/></svg></button>
+      <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+    </header>
+
+    <div id="prompt">
+      <div class="ask-text">
+        <p class="ask-main"><b id="ask-name"></b><span id="ask-tail"></span></p>
+        <p id="ask-sub"></p>
       </div>
-    </details>
-  </footer>
+      <button type="button" id="hint">ヒント</button>
+    </div>
+
+    <div id="map-wrap">
+      <svg id="map" role="group" aria-label="徳之島の地図">
+        <defs>
+          <linearGradient id="land" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0" stop-color="#b6d886"/>
+            <stop offset="1" stop-color="#9fca6d"/>
+          </linearGradient>
+          <clipPath id="islclip"><path id="island-clip" d=""/></clipPath>
+        </defs>
+        <g id="shore" class="shore" aria-hidden="true"></g>
+        <path id="island" d=""/>
+        <g id="contours" class="contours" clip-path="url(#islclip)" aria-hidden="true"></g>
+        <g id="borders" aria-hidden="true"></g>
+        <g id="town-labels" aria-hidden="true"></g>
+        <g id="slots" role="group" aria-label="地図上の配置場所"></g>
+      </svg>
+      <div id="zoom" role="group" aria-label="地図の大きさ">
+        <button type="button" data-zoom="in" aria-label="地図を大きく">＋</button>
+        <button type="button" data-zoom="out" aria-label="地図を小さく">－</button>
+      </div>
+      <div id="toast" hidden>
+        <div role="status">
+          <p class="toast-head"><b class="toast-name"></b><span class="toast-kana"></span><span class="toast-town"></span></p>
+          <p class="toast-note"></p>
+          <p class="toast-caution"></p>
+        </div>
+        <a class="map-link" target="_blank" rel="noopener">地図アプリで見る</a>
+        <button type="button" class="toast-close" aria-label="説明を閉じる">×</button>
+      </div>
+    </div>
+
+    <div id="tray-panel">
+      <p class="kbd-hint"><b>Tab</b> で移動 / <b>矢印</b> で選ぶ / <b>Enter</b> で決定 / <b>Esc</b> で取り消し</p>
+      <div id="tray" role="group" aria-label="名前のカード"></div>
+    </div>
+  </div>
+
+  <!-- ========== 図鑑 ========== -->
+  <div id="zukan" class="screen" hidden>
+    <header class="bar">
+      <a class="icon-button" href="#" data-back aria-label="コース選びにもどる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h2 tabindex="-1">島の図鑑</h2>
+      <span class="count"><b id="zukan-found"></b> / <span id="zukan-total"></span></span>
+    </header>
+    <p class="zukan-lead">地図に正しく置けた場所の豆知識が、ここに集まります。</p>
+    <div id="zukan-list"></div>
+  </div>
 
   <p id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 </div>
 
-<div id="clear-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="clear-title">
-  <div class="clear-box">
-    <div class="clear-art">
-      <span class="bunny">🐇</span>
-    </div>
-    <p class="clear-title" id="clear-title">クリア！</p>
-    <p id="clear-stage"></p>
-    <button type="button" id="retry">もう一回</button>
-    <button type="button" id="next-stage">つぎのステージへ</button>
+<!-- ========== クリア画面 ========== -->
+<dialog id="clear" aria-labelledby="clear-title">
+  <div id="confetti" aria-hidden="true"></div>
+  <div class="clear-art"><svg aria-hidden="true"><use href="#usagi"/></svg></div>
+  <h2 class="clear-title" id="clear-title">クリア！</h2>
+  <p id="clear-stage"></p>
+  <p id="clear-stars" role="img"></p>
+  <p id="clear-award"><span>称号</span><b></b></p>
+  <p id="clear-score"></p>
+  <button type="button" class="primary" id="next-stage"></button>
+  <button type="button" class="secondary" id="share">結果を友だちに送る</button>
+  <div class="clear-row">
+    <button type="button" class="text-button" id="retry">もう一度遊ぶ</button>
+    <button type="button" class="text-button" id="see-map">地図を見る</button>
   </div>
-</div>
+</dialog>
 
-<script src="map-paths.js"></script>
-<script src="data.js"></script>
-<script src="game.js"></script>
+<dialog id="confirm" aria-labelledby="confirm-text">
+  <p id="confirm-text"></p>
+  <button type="button" class="primary" id="confirm-yes"></button>
+  <button type="button" class="secondary" id="confirm-no">やめる</button>
+</dialog>
+
+<script src="map-paths.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="store.js?v=2"></script>
+<script src="sound.js?v=2"></script>
+<script src="game.js?v=2"></script>
 <script>
 (function () {
   var f = document.getElementById('note-form');
