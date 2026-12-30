@@ -179,7 +179,7 @@ const VILLAGES = [
 - ファイル: `index.html` / `style.css` / `game.js`（画面と操作）/ `quiz.js`（島クイズ）/ `minna.js`（みんなの記録）/ `data.js`（集落・観光スポット・コース）/ `quiz-data.js`（クイズの問題）/ `photos.js` と `photos/`（写真）/ `store.js`（記録の保存）/ `sound.js`（効果音）/ `map-paths.js`（地図）/ `api/`（みんなの記録の API）
 - `quiz.js` は `game.js` の部品（`make`・`announce`・`share` など）を、`minna.js` は両方の部品を使うので、この順に読む。最初の画面は、`minna.js` 以外を読み終えてから出す
 - 記録を保存するときは、そのたびに最新の記録を読み直し、このタブで変わった分だけを書く（古いタブで遊んでも、別のタブで進めた図鑑や星が消えないように）
-- `index.html` から読むファイルには `?v=6` を付けている。JS・CSSを変えたら数字を上げる（古いファイルとの組み合わせで壊れないように）
+- `index.html` から読むファイルには `?v=7` を付けている。JS・CSSを変えたら数字を上げる（古いファイルとの組み合わせで壊れないように）
 - ドラッグ&ドロップは Pointer Events で実装（タッチ・マウス両対応。HTML5 Drag and Drop APIはタッチ非対応のため使わない）
 - キーボード操作はロービングtabindex + 矢印キーの方向ナビゲーションで実装（詳細は「遊び方」を参照）
 - 依存ライブラリなし。画面を開いたときに外部と通信するのは、書体（Google Fonts）とアクセス解析（GoatCounter）だけ
