@@ -125,6 +125,7 @@ function renderFeedback(item, correct) {
     p.append(ruby(item.a[0]), "」");
     box.append(p);
   }
+  if (storyPhoto(item)) box.append(photo(storyPhoto(item), "fb-photo"));
   const place = item.place && ALL_PLACES.find((v) => v.id === item.place);
   if (place) box.append(islandMap(place));
   box.append(rubyNode("p", "fb-story", item.story));
@@ -132,13 +133,17 @@ function renderFeedback(item, correct) {
   box.hidden = false;
 }
 
-// 話の下に続く、注意書きと出典（クイズの画面と図鑑で共通）
+// 話に付ける写真。決めていなければ、その場所の写真
+const storyPhoto = (item) => PHOTOS[item.photo || item.place];
+
+// 話の下に続く、注意書き・出典・写真の撮影者（クイズの画面と図鑑で共通）
 function appendStoryNotes(box, item, place) {
   if (item.note) box.append(make("p", "story-note", item.note));
   if (place && place.caution) box.append(make("p", "caution", place.caution));
   const links = make("p", "entry-links story-sources");
   links.append(make("span", "", "出典"));
   for (const [name, href] of item.sources) links.append(outLink(href, name, `出典: ${name}`));
+  if (storyPhoto(item)) links.append(creditLink(storyPhoto(item)));
   box.append(links);
 }
 

@@ -248,7 +248,7 @@ rt { font-size: 11px; font-weight: 500; }
   bottom: 8px;
   max-width: 460px;
   margin: 0 auto;
-  padding: 10px 48px 10px 14px;
+  padding: 10px 14px;
   border-radius: 16px;
   background: rgba(255, 252, 245, 0.97);
   box-shadow: 0 4px 14px rgba(11, 95, 112, 0.3);
@@ -256,13 +256,19 @@ rt { font-size: 11px; font-weight: 500; }
 }
 
 #toast.top { top: 8px; bottom: auto; }
-.toast-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.toast-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-right: 34px; } /* 右上は閉じるボタン */
 .toast-name { font-size: 18px; font-weight: 800; }
 .toast-kana { font-size: 14px; color: var(--muted); }
 .toast-town { font-size: 14px; font-weight: 700; color: var(--leaf); }
 .toast-note { font-size: 16px; line-height: 1.5; }
 .toast-caution, .caution { font-size: 14px; font-weight: 700; color: var(--accent-deep); }
 .toast-close { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: none; background: none; font-size: 22px; color: var(--muted); }
+/* 写真は字の左に小さく。読み直すとき(detail)は、上に大きく */
+.toast-photo { float: left; width: 104px; height: 78px; margin: 3px 12px 4px 0; border-radius: 10px; object-fit: cover; }
+#toast.detail .toast-photo { float: none; display: block; width: 100%; height: auto; max-height: var(--photo-max); aspect-ratio: 3 / 2; margin: 0 0 8px; }
+#toast.detail .toast-photo ~ .toast-close { right: 18px; top: 14px; border-radius: 50%; background: rgba(255, 252, 245, 0.92); color: var(--ink); }
+.toast-credit { display: none; clear: left; font-size: 13px; color: var(--muted); }
+.toast-photo ~ .toast-credit { display: block; }
 .map-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--accent-strong); }
 
 /* ---- カード ---- */
@@ -388,6 +394,9 @@ rt { font-size: 11px; font-weight: 500; }
 .is-right .fb-head { color: var(--leaf); }
 .fb-answer { font-size: 18px; font-weight: 700; line-height: 1.7; }
 .fb-story { font-size: 17px; line-height: 1.9; }
+.fb-photo, .entry-photo { display: block; width: 100%; max-width: 480px; height: auto; aspect-ratio: 3 / 2; border-radius: 14px; background: var(--line); object-fit: cover; }
+.fb-photo { margin: 8px 0 10px; }
+.entry-photo { margin-bottom: 10px; }
 .fb-map { float: right; width: 106px; margin: 4px -4px 6px 10px; text-align: center; }
 .fb-map svg { display: block; width: 76px; height: 120px; margin: 0 auto; overflow: visible; }
 .fb-map .hero-island { stroke: var(--sea-2); }
@@ -419,6 +428,7 @@ rt { font-size: 11px; font-weight: 500; }
 .entry-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 .entry-links span { font-size: 14px; color: var(--muted); }
 .entry-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--accent-strong); }
+.entry-links .credit { font-size: 14px; font-weight: 500; color: var(--muted); }
 .locked { background: none; }
 .locked :is(b, .entry-note) { color: var(--muted); font-weight: 500; }
 .locked .entry-note { font-size: 14px; }
@@ -524,6 +534,7 @@ dialog::backdrop { background: rgba(11, 70, 84, 0.6); }
 #about details[open] summary::before { transform: rotate(-135deg); }
 
 #about .about-body > p { margin-bottom: 11px; }
+#about .about-body > p a { color: var(--accent-deep); }
 #about b { color: var(--ink); font-weight: 700; }
 
 #about .ask {

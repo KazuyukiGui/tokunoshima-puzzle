@@ -80,6 +80,22 @@ function mapLink(v) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 }
 
+// 写真1枚。読めなかったときは取りのぞき、写真が無いときと同じ見た目にする
+function photo(p, className) {
+  const img = make("img", className);
+  Object.assign(img, { src: photoSrc(p), alt: p.alt, width: 800, height: 533, loading: "lazy", decoding: "async" });
+  img.addEventListener("error", () => img.remove());
+  return img;
+}
+const photoSrc = (p) => `photos/${p.file}.jpg`;
+const creditText = (p) => `${p.kind || "写真"}: ${p.caption ? p.caption + "／" : ""}${p.by}（${p.license}）`;
+// 撮影者と使用条件。元のページには、条件の全文へのリンクがある
+function creditLink(p) {
+  const a = outLink(p.page, creditText(p), creditText(p));
+  a.className = "credit";
+  return a;
+}
+
 // ---------------------------------------------------------------- 画面の切り替え
 // #play-コース名 / #quiz / #minna / #zukan / それ以外はホーム。スマホの「戻る」でもホームに戻れる
 
@@ -146,7 +162,7 @@ function renderHome() {
   const found = new Set(store.data.found);
   $("home-found").textContent = found.size;
   $("home-total").textContent = ALL_PLACES.length;
-  $("home-title").textContent = overallTitle() ? `称号: ${overallTitle()}` : "見つけた場所の豆知識が集まります";
+  $("home-title").textContent = overallTitle() ? `称号: ${overallTitle()}` : "見つけた場所の写真と豆知識が集まります";
 
   // 見つけた場所が、表紙の島に灯っていく
   const hero = $("hero-map");
@@ -240,6 +256,11 @@ function renderZukan() {
         for (const [href, text] of [[mapLink(v), "地図アプリで見る"], [v.source, "出典"]]) {
           if (href) links.append(outLink(href, text, `${v.name}: ${text}`));
         }
+        const p = PHOTOS[v.id];
+        if (p) {
+          li.prepend(photo(p, "entry-photo"));
+          links.append(creditLink(p));
+        }
         li.append(links);
       }
       ul.append(li);
@@ -259,7 +280,9 @@ function storyEntries() {
     const d = make("details");
     const summary = make("summary");
     summary.append(rubyNode("span", "", item.q));
-    d.append(summary, rubyNode("p", "story-answer", item.a[0]), rubyNode("p", "entry-note", item.story));
+    d.append(summary, rubyNode("p", "story-answer", item.a[0]));
+    if (storyPhoto(item)) d.append(photo(storyPhoto(item), "entry-photo"));
+    d.append(rubyNode("p", "entry-note", item.story));
     appendStoryNotes(d, item, ALL_PLACES.find((v) => v.id === item.place));
     li.append(d);
     ul.append(li);
@@ -578,6 +601,8 @@ function select(card, scroll = true) {
     c.setAttribute("aria-pressed", String(c === card));
   }
   if (card) {
+    // 置いたときにすぐ出せるよう、選んだ場所の写真を先に読んでおく
+    if (PHOTOS[v.id]) new Image().src = photoSrc(PHOTOS[v.id]);
     refreshTrayRoving(card);
     if (scroll) {
       const t = el.tray;
@@ -759,6 +784,15 @@ function showToast(v, detail) {
   q(".toast-note").hidden = !v.note;
   q(".toast-caution").textContent = v.caution || "";
   q(".toast-caution").hidden = !v.caution;
+  const old = q(".toast-photo");
+  if (old) old.remove();
+  // 置いた直後は、地図が小さい画面なら写真を出さない(つぎの○を隠さないため)
+  const p = (detail || view.h >= 380) && PHOTOS[v.id];
+  if (p) el.toast.prepend(photo(p, "toast-photo"));
+  q(".toast-credit").textContent = p ? creditText(p) : "";
+  // 印を押して読み直すときは、写真を大きく出す。地図より大きくはしない
+  el.toast.classList.toggle("detail", !!detail);
+  el.toast.style.setProperty("--photo-max", `${Math.round(view.h * 0.36)}px`);
   const link = mapLink(v);
   q(".map-link").hidden = !detail || !link;
   if (link) q(".map-link").href = link;
