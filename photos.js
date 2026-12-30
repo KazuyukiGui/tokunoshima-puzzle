@@ -5,9 +5,11 @@
 // caption: その場所そのものを写した写真でないとき、何の写真かを書く
 const COMMONS = "https://commons.wikimedia.org/wiki/File:";
 const ENV_PARK = "https://www.env.go.jp/nature/nationalparks/list/amami-gunto/spot/";
+const gsiMap = (at) => `https://maps.gsi.go.jp/#17/${at}/&base=std&ls=std%7Cseamlessphoto`; // 国土地理院の地図で、同じ写真を開く
 const PHOTOS = {
   // ----- 観光スポット -----
   "s-mushiroze": { file: "mushiroze", by: "clear_and_sunny", license: "CC BY 3.0", page: COMMONS + "%E3%83%A0%E3%82%B7%E3%83%AD%E7%80%AC%E3%82%92%E7%A9%BA%E3%81%8B%E3%82%89_-_panoramio.jpg", alt: "空から見たムシロ瀬。ひび割れた平たい岩が重なって、波の打ちよせる海まで続いている" },
+  "s-yonama": { file: "yonama", caption: "空から", by: "国土地理院", license: "公共データ利用規約", page: gsiMap("27.869350/128.887450"), alt: "空から見た与名間ビーチ。遠くまで続く浅い海と、白い砂浜" },
   "s-unbuki": { file: "unbuki", by: "Indiana jo", license: "CC BY-SA 4.0", page: COMMONS + "%E3%82%A6%E3%83%B3%E3%83%96%E3%82%AD_03.jpg", alt: "ウンブキの洞くつの口。つららのような岩の下に、緑色の水が奥へ続いている" },
   "s-innojofuta": { file: "innojofuta", caption: "メガネ岩", by: "ブルーノ・プラス", license: "CC BY 4.0", page: COMMONS + "In_no_jhofuta_Meganeiwa.jpg", alt: "ごつごつした岩に、めがねのような穴が2つならび、海が見えている" },
   "s-usagi": { file: "usagi-hut", by: "Asset utilitist", license: "CC0", page: COMMONS + "%E3%82%A2%E3%83%9E%E3%83%9F%E3%83%8E%E3%82%AF%E3%83%AD%E3%82%A6%E3%82%B5%E3%82%AE%E8%A6%B3%E5%AF%9F%E5%B0%8F%E5%B1%8B.jpg", alt: "木の看板が立つ、小さなクロウサギ観察小屋" },
@@ -16,7 +18,9 @@ const PHOTOS = {
   "s-sekai": { file: "sekai", by: "Asset utilitist", license: "CC0", page: COMMONS + "Tokunoshima_World_Heritage_Center_01.jpg", alt: "木の壁の世界遺産センター。入り口に、しま模様のトカゲモドキのかざりがある" },
   "s-inokawadake": { file: "inokawadake", caption: "畦プリンスビーチから", by: "Snap55", license: "CC BY 3.0", page: COMMONS + "Mt.Inokawa.jpg", alt: "砂浜と海の向こうに、なだらかな井之川岳がそびえている" },
   "s-inutabu": { file: "inutabu", by: "環境省ホームページ", license: "公共データ利用規約", page: ENV_PARK, alt: "空から見た犬田布岬。海につき出たがけの上の広場に、戦艦大和の慰霊塔が立っている" },
+  "s-seta": { file: "seta", caption: "空から", by: "国土地理院", license: "公共データ利用規約", page: gsiMap("27.679350/128.920750"), alt: "空から見た瀬田海海浜公園。サンゴ礁をまっすぐにくりぬいた水色のプールと、白い砂浜" },
   "s-nakusami": { file: "nakusami", by: "Nao Iizuka", license: "CC BY 2.0", page: COMMONS + "Nakusami_kan(17234887515_75220c0829_o).jpg", alt: "なくさみ館の中。屋根のある丸い闘牛場を、観客席がかこんでいる" },
+  "s-kinen": { file: "kinen", caption: "空から", by: "国土地理院", license: "公共データ利用規約", page: gsiMap("27.685600/128.999000"), alt: "空から見た喜念浜。松林にそって長く続く白い砂浜と、沖に立つ白い波" },
   // ----- クイズの話 -----
   "togyu-1895": { file: "togyu-1895", kind: "絵", caption: "昔の闘牛", by: "『徳之島事情』（1895年・吉満義志信 編）", license: "パブリックドメイン", page: COMMONS + "%E5%BE%B7%E4%B9%8B%E5%B3%B6%E4%BA%8B%E6%83%852.jpg", alt: "昔の闘牛の絵。2頭の黒い牛が角をつき合わせ、そばで人が声をかけている" },
   "nakusami-1895": { file: "nakusami-1895", kind: "絵", caption: "昔の闘牛", by: "『徳之島事情』（1895年・吉満義志信 編）", license: "パブリックドメイン", page: COMMONS + "%E5%BE%B7%E4%B9%8B%E5%B3%B6%E4%BA%8B%E6%83%853.jpg", alt: "昔の闘牛の絵。水辺で角をつき合わせる2頭の牛を、大ぜいの人が見物している" },

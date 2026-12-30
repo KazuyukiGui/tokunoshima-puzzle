@@ -16,6 +16,7 @@
 | ファイル | 場所 | 撮影者 | 条件 | 元のページ | 場所の確かめ方 |
 |---|---|---|---|---|---|
 | `mushiroze.jpg` | ムシロ瀬 | clear_and_sunny | CC BY 3.0 | [開く](https://commons.wikimedia.org/wiki/File:%E3%83%A0%E3%82%B7%E3%83%AD%E7%80%AC%E3%82%92%E7%A9%BA%E3%81%8B%E3%82%89_-_panoramio.jpg) | 天城町のページの写真と、板のような岩の重なりが同じ。元のページの位置情報もムシロ瀬 |
+| `yonama.jpg` | 与名間ビーチ（空から） | 国土地理院 | 公共データ利用規約 | [開く](https://maps.gsi.go.jp/#17/27.869350/128.887450/&base=std&ls=std%7Cseamlessphoto) | 地図の与名間海浜公園の位置。突堤・プール・駐車場も写っている |
 | `unbuki.jpg` | ウンブキ | Indiana jo | CC BY-SA 4.0 | [開く](https://commons.wikimedia.org/wiki/File:%E3%82%A6%E3%83%B3%E3%83%96%E3%82%AD_03.jpg) | 同じ撮影者が同じ日に撮った組の写真に、現地の案内板「陸の中の海【ウンブキ】」が写っている |
 | `innojofuta.jpg` | 犬の門蓋 | ブルーノ・プラス | CC BY 4.0 | [開く](https://commons.wikimedia.org/wiki/File:In_no_jhofuta_Meganeiwa.jpg) | 天城町のページに書かれた「メガネ岩」。元の題名は「犬の門蓋のメガネ岩」 |
 | `usagi-hut.jpg` | クロウサギ観察小屋 | Asset utilitist | CC0 | [開く](https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%83%8E%E3%82%AF%E3%83%AD%E3%82%A6%E3%82%B5%E3%82%AE%E8%A6%B3%E5%AF%9F%E5%B0%8F%E5%B1%8B.jpg) | 写真の看板に「クロウサギ観察小屋」とある。天城町のページの写真と同じ建物 |
@@ -24,10 +25,13 @@
 | `sekai.jpg` | 世界遺産センター | Asset utilitist | CC0 | [開く](https://commons.wikimedia.org/wiki/File:Tokunoshima_World_Heritage_Center_01.jpg) | 写真の看板に「徳之島世界遺産センター」とある |
 | `inokawadake.jpg` | 井之川岳 | Snap55 | CC BY 3.0 | [開く](https://commons.wikimedia.org/wiki/File:Mt.Inokawa.jpg) | 徳之島観光連盟のページの写真と、山の形が同じ |
 | `inutabu.jpg` | 犬田布岬 | 環境省ホームページ | 公共データ利用規約 | [開く](https://www.env.go.jp/nature/nationalparks/list/amami-gunto/spot/) | 環境省が「犬田布岬」として公開している写真。右下の「Photo by Ministry of the Environment」の字は、切り抜いた外にある |
+| `seta.jpg` | 瀬田海海浜公園（空から） | 国土地理院 | 公共データ利用規約 | [開く](https://maps.gsi.go.jp/#17/27.679350/128.920750/&base=std&ls=std%7Cseamlessphoto) | 地図の瀬田海海浜公園の位置。観光庁の説明「サンゴ礁をくりぬいた海のプール」のとおり、まっすぐにくりぬいた水色の所が写っている |
 | `nakusami.jpg` | 徳之島なくさみ館 | Nao Iizuka | CC BY 2.0 | [開く](https://commons.wikimedia.org/wiki/File:Nakusami_kan(17234887515_75220c0829_o).jpg) | 徳之島観光連盟のページの写真と、赤い柱・白いさく・放送席が同じ。暗い写真なので、明るさを直した |
+| `kinen.jpg` | 喜念浜（空から） | 国土地理院 | 公共データ利用規約 | [開く](https://maps.gsi.go.jp/#17/27.685600/128.999000/&base=std&ls=std%7Cseamlessphoto) | 地図の喜念の集落の東の浜。観光庁の説明どおり、東を向いた長い砂浜 |
 
-写真がまだ無い場所: 与名間ビーチ・ゴリラ岩・瀬田海海浜公園・300年ガジュマル・喜念浜。
-与名間ビーチは使ってよい写真が見つかったが、写っているのはプールで、浜ではないので使わない。300年ガジュマルは個人のお宅の庭にあるので、写真を探していない。
+写真がまだ無い場所: ゴリラ岩・300年ガジュマル。300年ガジュマルは個人のお宅の庭にあるので、写真を探していない。
+
+空からの写真は、国土地理院の「全国最新写真（シームレス）」を、場所のまわりだけ切り抜いて明るさを直した物。[地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html)の「出典の記載のみで利用可能なもの」に入っている。撮影は3枚とも2025年11月（国土地理院の地図の「撮影期間」で確認）。
 
 ## クイズの話
 | ファイル | 使う話 | 撮影者・出どころ | 条件 | 元のページ | 確かめ方 |
@@ -46,7 +50,7 @@
 - [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.ja)・[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.ja)・[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)・[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja): 撮影者と条件を書けば使える。SA は、手を加えた物も同じ条件で公開する
 - [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja): 撮影者が権利を手放した物
 - [パブリックドメイン](https://creativecommons.org/publicdomain/mark/1.0/deed.ja): 保護期間が終わった物
-- [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0): 出典と、加工したことを書けば使える（[環境省の決まり](https://www.env.go.jp/mail.html)）
+- [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0): 出典と、加工したことを書けば使える（[環境省の決まり](https://www.env.go.jp/mail.html)・[国土地理院の決まり](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)）
 
 ## 写真を足すとき
 1. 元のページで、使用条件と撮影者を確かめる。場所を公式のページと見比べる
